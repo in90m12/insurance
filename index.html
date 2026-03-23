@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>保單價值查詢工具</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .input-section {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            margin-bottom: 20px;
+        }
+        .input-group { flex: 1; min-width: 150px; }
+        label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1.1em;
+            transition: border-color 0.3s;
+        }
+        input:focus, select:focus { outline: none; border-color: #667eea; }
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .result-year { font-size: 1.4em; font-weight: 700; color: #333; }
+        .result-age {
+            background: #667eea;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .policy-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 500px) { .policy-grid { grid-template-columns: 1fr; } }
+        .policy-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px;
+            border-left: 4px solid;
+        }
+        .policy-card.twd { border-color: #28a745; }
+        .policy-card.usd { border-color: #007bff; }
+        .policy-name {
+            font-size: 0.8em;
+            color: #666;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .policy-code { font-weight: 700; font-size: 1.1em; color: #333; margin-bottom: 8px; }
+        .policy-value { font-size: 1.3em; font-weight: 700; }
+        .policy-card.twd .policy-value { color: #28a745; }
+        .policy-card.usd .policy-value { color: #007bff; }
+        .policy-details {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed #ddd;
+        }
+        .policy-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+        .policy-cost { font-size: 0.75em; color: #666; }
+        .policy-years { font-size: 0.75em; color: #888; }
+        .policy-return {
+            font-size: 0.95em;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        .policy-return.positive { background: #d4edda; color: #155724; }
+        .policy-return.negative { background: #f8d7da; color: #721c24; }
+        .policy-return.neutral { background: #e9ecef; color: #495057; }
+        .total-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            padding: 20px;
+            color: white;
+            text-align: center;
+        }
+        .total-label { font-size: 0.9em; opacity: 0.9; margin-bottom: 4px; }
+        .total-value { font-size: 2em; font-weight: 700; }
+        .total-breakdown { font-size: 0.85em; opacity: 0.8; margin-top: 8px; }
+        .total-return {
+            display: inline-block;
+            background: rgba(255,255,255,0.25);
+            padding: 10px 24px;
+            border-radius: 24px;
+            margin-top: 16px;
+            font-size: 1.2em;
+            font-weight: 700;
+        }
+        .total-return.positive { background: rgba(40, 167, 69, 0.4); }
+        .total-return.negative { background: rgba(220, 53, 69, 0.4); }
+        .cost-summary {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 12px;
+            font-size: 0.85em;
+            opacity: 0.9;
+        }
+        .info {
+            background: #fff3cd;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 0.85em;
+            color: #856404;
+        }
+        .exchange-rate {
+            text-align: right;
+            font-size: 0.8em;
+            color: #666;
+            margin-bottom: 12px;
+        }
+        .exchange-rate input {
+            width: 80px;
+            padding: 4px 8px;
+            font-size: 0.9em;
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 保單價值查詢工具</h1>
+        
+        <div class="card">
+            <div class="input-section">
+                <div class="input-group">
+                    <label>查詢方式</label>
+                    <select id="queryType" onchange="updateQuery()">
+                        <option value="year">依西元年份</option>
+                        <option value="age">依年齡</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label id="queryLabel">西元年份</label>
+                    <input type="number" id="queryValue" value="2025" min="2016" max="2080" onchange="updateResult()">
+                </div>
+            </div>
+            <div class="exchange-rate">
+                美元匯率：USD 1 = TWD <input type="number" id="exchangeRate" value="30" step="0.1" onchange="updateResult()">
+            </div>
+            
+            <div id="result"></div>
+        </div>
+        
+        <div class="card">
+            <div class="info">
+                📌 <strong>年化報酬率</strong> = (現值/成本)^(1/年數) - 1 ｜ 解約金為年度末數值
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const policies = {
+            A: {
+                name: '鑫富貴利率變動型增額終身壽險',
+                currency: 'TWD',
+                cost: 674940,
+                startDate: new Date(2018, 5, 21),
+                values: {
+                    1: null, 2: null, 3: 631050, 4: 645260, 5: 660030, 6: 674940, 7: 690270, 8: 698810,
+                    9: 707490, 10: 716240, 11: 725200, 12: 734160, 13: 743260, 14: 752500, 15: 761880,
+                    16: 771260, 17: 780920, 18: 790650, 19: 800450, 20: 810390, 21: 820470, 22: 830690,
+                    23: 840980, 24: 851480, 25: 861980, 26: 872760, 27: 883540, 28: 894600, 29: 905660,
+                    30: 916930, 31: 928340, 32: 939890, 33: 951580, 34: 963410, 35: 975380, 36: 987560,
+                    37: 999810, 38: 1012270, 39: 1024800, 40: 1037610, 41: 1050560, 42: 1063580, 43: 1076810,
+                    44: 1090180, 45: 1103760, 46: 1117480, 47: 1131410, 48: 1145550, 49: 1159760, 50: 1174180
+                }
+            },
+            B: {
+                name: '金鑽168還本終身保險',
+                currency: 'TWD',
+                cost: 620000,
+                startDate: new Date(2016, 0, 19),
+                values: {
+                    1: null, 2: null, 3: null, 4: null, 5: null, 6: 615350, 7: 620124, 8: 620124,
+                    9: 620124, 10: 620124, 11: 620124, 12: 620124, 13: 620186, 14: 620124, 15: 620186,
+                    16: 620186, 17: 620124, 18: 620186, 19: 620186, 20: 620124, 21: 620186, 22: 620186,
+                    23: 620124, 24: 620186, 25: 620248, 26: 620186, 27: 620186, 28: 620186, 29: 620186,
+                    30: 620186, 31: 620186, 32: 620186, 33: 620248, 34: 620248, 35: 620248, 36: 620248,
+                    37: 620248, 38: 620248, 39: 620248, 40: 620248, 41: 620248, 42: 620248, 43: 620310,
+                    44: 620310, 45: 620248, 46: 620310, 47: 620310, 48: 620248, 49: 620248, 50: 620310
+                }
+            },
+            C: {
+                name: '美利富貴外幣利變終身壽險',
+                currency: 'USD',
+                cost: 17470,
+                startDate: new Date(2019, 10, 20),
+                values: {
+                    1: 15328, 2: 15844, 3: 16372, 4: 16876, 5: 17276, 6: 17604, 7: 18092, 8: 18408,
+                    9: 18728, 10: 19056, 11: 19392, 12: 19728, 13: 20072, 14: 20424, 15: 20780,
+                    16: 21144, 17: 21516, 18: 21888, 19: 22272, 20: 22660, 21: 23056, 22: 23460,
+                    23: 23868, 24: 24284, 25: 24708, 26: 25140, 27: 25576, 28: 26024, 29: 26476,
+                    30: 26936, 31: 27404, 32: 27884, 33: 28368, 34: 28860, 35: 29360, 36: 29872,
+                    37: 30388, 38: 30916, 39: 31452, 40: 31996, 41: 32548, 42: 33108, 43: 33680,
+                    44: 34260, 45: 34848, 46: 35444, 47: 36052, 48: 36668, 49: 37292, 50: 37928
+                }
+            },
+            D: {
+                name: '美利雙收外幣利變增額還本終身',
+                currency: 'USD',
+                cost: 23964,
+                startDate: new Date(2019, 1, 26),
+                values: {
+                    1: 8040, 2: 19375, 3: 21016, 4: 22616, 5: 22681, 6: 22700, 7: 22953, 8: 22975,
+                    9: 22997, 10: 23019, 11: 23042, 12: 23065, 13: 23089, 14: 23113, 15: 23138,
+                    16: 23162, 17: 23188, 18: 23214, 19: 23240, 20: 23266, 21: 23294, 22: 23321,
+                    23: 23349, 24: 23378, 25: 23407, 26: 23437, 27: 23467, 28: 23498, 29: 23529,
+                    30: 23560, 31: 23593, 32: 23626, 33: 23659, 34: 23693, 35: 23728, 36: 23763,
+                    37: 23799, 38: 23835, 39: 23872, 40: 23910, 41: 23948, 42: 23988, 43: 24027,
+                    44: 24068, 45: 24109, 46: 24151, 47: 24193, 48: 24237, 49: 24281, 50: 24326
+                }
+            }
+        };
+
+        const birthYear = 1990;
+
+        function getPolicyYear(policy, year) {
+            return year - policy.startDate.getFullYear() + 1;
+        }
+
+        function getYearsHeld(policy, queryYear) {
+            const endDate = new Date(queryYear, 11, 31);
+            const diffTime = endDate - policy.startDate;
+            return Math.max(0, diffTime / (1000 * 60 * 60 * 24 * 365.25));
+        }
+
+        function formatNumber(num) {
+            return num.toLocaleString('en-US');
+        }
+
+        function calcAnnualizedReturn(value, cost, years) {
+            if (!value || !cost || years <= 0) return null;
+            return (Math.pow(value / cost, 1 / years) - 1) * 100;
+        }
+
+        function updateQuery() {
+            const queryType = document.getElementById('queryType').value;
+            const queryLabel = document.getElementById('queryLabel');
+            const queryValue = document.getElementById('queryValue');
+            
+            if (queryType === 'year') {
+                queryLabel.textContent = '西元年份';
+                queryValue.value = 2025;
+                queryValue.min = 2016;
+                queryValue.max = 2080;
+            } else {
+                queryLabel.textContent = '你的年齡';
+                queryValue.value = 35;
+                queryValue.min = 26;
+                queryValue.max = 90;
+            }
+            updateResult();
+        }
+
+        function updateResult() {
+            const queryType = document.getElementById('queryType').value;
+            const queryValue = parseInt(document.getElementById('queryValue').value);
+            const exchangeRate = parseFloat(document.getElementById('exchangeRate').value);
+            
+            let year, age;
+            if (queryType === 'year') {
+                year = queryValue;
+                age = year - birthYear;
+            } else {
+                age = queryValue;
+                year = birthYear + age;
+            }
+            
+            const resultDiv = document.getElementById('result');
+            
+            let results = {};
+            let totalValueTWD = 0, totalCostTWD = 0, totalUSD = 0, totalCostUSD = 0;
+            let weightedYears = 0, totalWeight = 0;
+            
+            for (const [code, policy] of Object.entries(policies)) {
+                const policyYear = getPolicyYear(policy, year);
+                const yearsHeld = getYearsHeld(policy, year);
+                const value = policy.values[policyYear] || null;
+                const annualizedReturn = calcAnnualizedReturn(value, policy.cost, yearsHeld);
+                
+                results[code] = {
+                    name: policy.name,
+                    currency: policy.currency,
+                    cost: policy.cost,
+                    yearsHeld: yearsHeld,
+                    value: value,
+                    annualizedReturn: annualizedReturn
+                };
+                
+                if (value) {
+                    if (policy.currency === 'TWD') {
+                        totalValueTWD += value;
+                        totalCostTWD += policy.cost;
+                        weightedYears += yearsHeld * policy.cost;
+                        totalWeight += policy.cost;
+                    } else {
+                        totalUSD += value;
+                        totalCostUSD += policy.cost;
+                        weightedYears += yearsHeld * policy.cost * exchangeRate;
+                        totalWeight += policy.cost * exchangeRate;
+                    }
+                }
+            }
+            
+            const totalValueInTWD = totalValueTWD + (totalUSD * exchangeRate);
+            const totalCostInTWD = totalCostTWD + (totalCostUSD * exchangeRate);
+            const avgYears = totalWeight > 0 ? weightedYears / totalWeight : 0;
+            const totalAnnualized = totalCostInTWD > 0 && avgYears > 0 
+                ? (Math.pow(totalValueInTWD / totalCostInTWD, 1 / avgYears) - 1) * 100 
+                : null;
+            
+            let html = `
+                <div class="result-header">
+                    <span class="result-year">${year} 年底</span>
+                    <span class="result-age">${age} 歲</span>
+                </div>
+                <div class="policy-grid">
+            `;
+            
+            for (const [code, result] of Object.entries(results)) {
+                const cssClass = result.currency === 'TWD' ? 'twd' : 'usd';
+                const currencySymbol = result.currency === 'TWD' ? 'NT$' : 'US$';
+                const valueDisplay = result.value 
+                    ? `${currencySymbol} ${formatNumber(result.value)}`
+                    : '尚未生效';
+                
+                let returnClass = 'neutral';
+                let returnDisplay = '-';
+                
+                if (result.annualizedReturn !== null) {
+                    const rate = result.annualizedReturn;
+                    returnClass = rate >= 0 ? 'positive' : 'negative';
+                    returnDisplay = `年化 ${rate >= 0 ? '+' : ''}${rate.toFixed(2)}%`;
+                }
+                
+                const costDisplay = `成本 ${currencySymbol} ${formatNumber(result.cost)}`;
+                const yearsDisplay = result.yearsHeld > 0 ? `${result.yearsHeld.toFixed(1)} 年` : '';
+                
+                html += `
+                    <div class="policy-card ${cssClass}">
+                        <div class="policy-name">${result.name}</div>
+                        <div class="policy-code">保單 ${code}</div>
+                        <div class="policy-value">${valueDisplay}</div>
+                        <div class="policy-details">
+                            <div class="policy-row">
+                                <span class="policy-cost">${costDisplay}</span>
+                                <span class="policy-years">${yearsDisplay}</span>
+                            </div>
+                            <div class="policy-row" style="margin-top:6px;">
+                                <span class="policy-return ${returnClass}">${returnDisplay}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            let totalReturnClass = 'neutral';
+            let totalAnnualizedDisplay = '-';
+            
+            if (totalAnnualized !== null) {
+                totalReturnClass = totalAnnualized >= 0 ? 'positive' : 'negative';
+                totalAnnualizedDisplay = `${totalAnnualized >= 0 ? '+' : ''}${totalAnnualized.toFixed(2)}%`;
+            }
+            
+            html += `
+                </div>
+                <div class="total-section">
+                    <div class="total-label">保險資產總價值（換算台幣）</div>
+                    <div class="total-value">NT$ ${formatNumber(Math.round(totalValueInTWD))}</div>
+                    <div class="total-breakdown">
+                        台幣：NT$ ${formatNumber(totalValueTWD)} ｜ 美元：US$ ${formatNumber(totalUSD)}
+                    </div>
+                    <div class="cost-summary">
+                        <span>總成本：NT$ ${formatNumber(Math.round(totalCostInTWD))}</span>
+                        <span>淨損益：NT$ ${formatNumber(Math.round(totalValueInTWD - totalCostInTWD))}</span>
+                    </div>
+                    <div class="total-return ${totalReturnClass}">
+                        年化報酬率 ${totalAnnualizedDisplay}
+                    </div>
+                </div>
+            `;
+            
+            resultDiv.innerHTML = html;
+        }
+
+        updateResult();
+    </script>
+</body>
+</html>
