@@ -27,30 +27,65 @@
             margin-bottom: 20px;
             box-shadow: 0 10px 40px rgba(0,0,0,0.2);
         }
-        .input-section {
+        .age-selector {
             display: flex;
+            align-items: center;
+            justify-content: center;
             gap: 16px;
-            flex-wrap: wrap;
-            align-items: flex-end;
             margin-bottom: 20px;
         }
-        .input-group { flex: 1; min-width: 150px; }
-        label {
-            display: block;
-            font-weight: 600;
+        .age-btn {
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 50%;
+            background: #667eea;
+            color: white;
+            font-size: 1.8em;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .age-btn:hover { background: #5a6fd6; transform: scale(1.05); }
+        .age-btn:active { transform: scale(0.95); }
+        .age-display {
+            text-align: center;
+            min-width: 120px;
+        }
+        .age-value {
+            font-size: 2.5em;
+            font-weight: 700;
             color: #333;
-            margin-bottom: 8px;
+        }
+        .age-label {
             font-size: 0.9em;
+            color: #666;
         }
-        input, select {
-            width: 100%;
-            padding: 12px 16px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            font-size: 1.1em;
-            transition: border-color 0.3s;
+        .year-display {
+            text-align: center;
+            font-size: 0.85em;
+            color: #888;
+            margin-bottom: 16px;
         }
-        input:focus, select:focus { outline: none; border-color: #667eea; }
+        .exchange-rate {
+            text-align: center;
+            font-size: 0.8em;
+            color: #666;
+            margin-bottom: 12px;
+        }
+        .exchange-rate input {
+            width: 60px;
+            padding: 4px 8px;
+            font-size: 0.9em;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+        }
         .result-header {
             display: flex;
             justify-content: space-between;
@@ -98,15 +133,15 @@
             margin-top: 8px;
             padding-top: 8px;
             border-top: 1px dashed #ddd;
+            font-size: 0.75em;
+            color: #666;
         }
         .policy-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }
-        .policy-cost { font-size: 0.75em; color: #666; }
-        .policy-years { font-size: 0.75em; color: #888; }
         .policy-return {
             font-size: 0.95em;
             font-weight: 700;
@@ -116,6 +151,14 @@
         .policy-return.positive { background: #d4edda; color: #155724; }
         .policy-return.negative { background: #f8d7da; color: #721c24; }
         .policy-return.neutral { background: #e9ecef; color: #495057; }
+        .dividend-tag {
+            font-size: 0.7em;
+            background: #fff3cd;
+            color: #856404;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 4px;
+        }
         .total-section {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             border-radius: 12px;
@@ -125,6 +168,7 @@
         }
         .total-label { font-size: 0.9em; opacity: 0.9; margin-bottom: 4px; }
         .total-value { font-size: 2em; font-weight: 700; }
+        .total-surrender { font-size: 1em; opacity: 0.85; margin-top: 6px; }
         .total-breakdown { font-size: 0.85em; opacity: 0.8; margin-top: 8px; }
         .total-return {
             display: inline-block;
@@ -152,38 +196,22 @@
             font-size: 0.85em;
             color: #856404;
         }
-        .exchange-rate {
-            text-align: right;
-            font-size: 0.8em;
-            color: #666;
-            margin-bottom: 12px;
-        }
-        .exchange-rate input {
-            width: 80px;
-            padding: 4px 8px;
-            font-size: 0.9em;
-            display: inline;
-        }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>📋 保單價值查詢工具</h1>
+        <h1>📋 保單價值查詢</h1>
         
         <div class="card">
-            <div class="input-section">
-                <div class="input-group">
-                    <label>查詢方式</label>
-                    <select id="queryType" onchange="updateQuery()">
-                        <option value="year">依西元年份</option>
-                        <option value="age">依年齡</option>
-                    </select>
+            <div class="age-selector">
+                <button class="age-btn" onclick="changeAge(-1)">−</button>
+                <div class="age-display">
+                    <div class="age-value" id="ageValue">35</div>
+                    <div class="age-label">歲</div>
                 </div>
-                <div class="input-group">
-                    <label id="queryLabel">西元年份</label>
-                    <input type="number" id="queryValue" value="2025" min="2016" max="2080" onchange="updateResult()">
-                </div>
+                <button class="age-btn" onclick="changeAge(1)">+</button>
             </div>
+            <div class="year-display" id="yearDisplay">西元 2025 年底</div>
             <div class="exchange-rate">
                 美元匯率：USD 1 = TWD <input type="number" id="exchangeRate" value="30" step="0.1" onchange="updateResult()">
             </div>
@@ -193,7 +221,7 @@
         
         <div class="card">
             <div class="info">
-                📌 <strong>年化報酬率</strong> = (現值/成本)^(1/年數) - 1 ｜ 解約金為年度末數值
+                📌 <strong>總價值</strong> = 解約金 + 累計已領生存金 ｜ <strong>年化報酬</strong> = (總價值/成本)^(1/年數) - 1
             </div>
         </div>
     </div>
@@ -205,64 +233,65 @@
                 currency: 'TWD',
                 cost: 674940,
                 startDate: new Date(2018, 5, 21),
+                hasDividend: false,
                 values: {
                     1: null, 2: null, 3: 631050, 4: 645260, 5: 660030, 6: 674940, 7: 690270, 8: 698810,
                     9: 707490, 10: 716240, 11: 725200, 12: 734160, 13: 743260, 14: 752500, 15: 761880,
                     16: 771260, 17: 780920, 18: 790650, 19: 800450, 20: 810390, 21: 820470, 22: 830690,
                     23: 840980, 24: 851480, 25: 861980, 26: 872760, 27: 883540, 28: 894600, 29: 905660,
-                    30: 916930, 31: 928340, 32: 939890, 33: 951580, 34: 963410, 35: 975380, 36: 987560,
-                    37: 999810, 38: 1012270, 39: 1024800, 40: 1037610, 41: 1050560, 42: 1063580, 43: 1076810,
-                    44: 1090180, 45: 1103760, 46: 1117480, 47: 1131410, 48: 1145550, 49: 1159760, 50: 1174180
-                }
+                    30: 916930
+                },
+                dividends: {}
             },
             B: {
                 name: '金鑽168還本終身保險',
                 currency: 'TWD',
                 cost: 620000,
                 startDate: new Date(2016, 0, 19),
+                hasDividend: true,
                 values: {
                     1: null, 2: null, 3: null, 4: null, 5: null, 6: 615350, 7: 620124, 8: 620124,
                     9: 620124, 10: 620124, 11: 620124, 12: 620124, 13: 620186, 14: 620124, 15: 620186,
-                    16: 620186, 17: 620124, 18: 620186, 19: 620186, 20: 620124, 21: 620186, 22: 620186,
-                    23: 620124, 24: 620186, 25: 620248, 26: 620186, 27: 620186, 28: 620186, 29: 620186,
-                    30: 620186, 31: 620186, 32: 620186, 33: 620248, 34: 620248, 35: 620248, 36: 620248,
-                    37: 620248, 38: 620248, 39: 620248, 40: 620248, 41: 620248, 42: 620248, 43: 620310,
-                    44: 620310, 45: 620248, 46: 620310, 47: 620310, 48: 620248, 49: 620248, 50: 620310
-                }
+                    16: 620186, 17: 620124, 18: 620186, 19: 620186, 20: 620124
+                },
+                dividends: { 6: 8804, 7: 13950, 8: 13950, 9: 13950, 10: 13950, 11: 13950, 12: 13950, 13: 13950, 14: 13950, 15: 13950, 16: 13950, 17: 13950, 18: 13950, 19: 13950, 20: 13950 }
             },
             C: {
                 name: '美利富貴外幣利變終身壽險',
                 currency: 'USD',
                 cost: 17470,
                 startDate: new Date(2019, 10, 20),
+                hasDividend: false,
                 values: {
                     1: 15328, 2: 15844, 3: 16372, 4: 16876, 5: 17276, 6: 17604, 7: 18092, 8: 18408,
                     9: 18728, 10: 19056, 11: 19392, 12: 19728, 13: 20072, 14: 20424, 15: 20780,
-                    16: 21144, 17: 21516, 18: 21888, 19: 22272, 20: 22660, 21: 23056, 22: 23460,
-                    23: 23868, 24: 24284, 25: 24708, 26: 25140, 27: 25576, 28: 26024, 29: 26476,
-                    30: 26936, 31: 27404, 32: 27884, 33: 28368, 34: 28860, 35: 29360, 36: 29872,
-                    37: 30388, 38: 30916, 39: 31452, 40: 31996, 41: 32548, 42: 33108, 43: 33680,
-                    44: 34260, 45: 34848, 46: 35444, 47: 36052, 48: 36668, 49: 37292, 50: 37928
-                }
+                    16: 21144, 17: 21516, 18: 21888, 19: 22272, 20: 22660
+                },
+                dividends: {}
             },
             D: {
                 name: '美利雙收外幣利變增額還本終身',
                 currency: 'USD',
                 cost: 23964,
                 startDate: new Date(2019, 1, 26),
+                hasDividend: true,
                 values: {
                     1: 8040, 2: 19375, 3: 21016, 4: 22616, 5: 22681, 6: 22700, 7: 22953, 8: 22975,
                     9: 22997, 10: 23019, 11: 23042, 12: 23065, 13: 23089, 14: 23113, 15: 23138,
-                    16: 23162, 17: 23188, 18: 23214, 19: 23240, 20: 23266, 21: 23294, 22: 23321,
-                    23: 23349, 24: 23378, 25: 23407, 26: 23437, 27: 23467, 28: 23498, 29: 23529,
-                    30: 23560, 31: 23593, 32: 23626, 33: 23659, 34: 23693, 35: 23728, 36: 23763,
-                    37: 23799, 38: 23835, 39: 23872, 40: 23910, 41: 23948, 42: 23988, 43: 24027,
-                    44: 24068, 45: 24109, 46: 24151, 47: 24193, 48: 24237, 49: 24281, 50: 24326
-                }
+                    16: 23162, 17: 23188, 18: 23214, 19: 23240, 20: 23266
+                },
+                dividends: { 1: 185, 2: 370, 3: 380, 4: 380, 5: 380, 6: 380, 7: 380, 8: 380, 9: 380, 10: 380, 11: 380, 12: 380, 13: 380, 14: 380, 15: 380, 16: 380, 17: 380, 18: 380, 19: 380, 20: 380 }
             }
         };
 
         const birthYear = 1990;
+        let currentAge = 35;
+
+        function changeAge(delta) {
+            currentAge = Math.max(26, Math.min(90, currentAge + delta));
+            document.getElementById('ageValue').textContent = currentAge;
+            updateResult();
+        }
 
         function getPolicyYear(policy, year) {
             return year - policy.startDate.getFullYear() + 1;
@@ -274,77 +303,66 @@
             return Math.max(0, diffTime / (1000 * 60 * 60 * 24 * 365.25));
         }
 
+        function getCumulativeDividend(policy, policyYear) {
+            let total = 0;
+            for (let y = 1; y <= policyYear; y++) {
+                total += policy.dividends[y] || 0;
+            }
+            return total;
+        }
+
         function formatNumber(num) {
             return num.toLocaleString('en-US');
         }
 
-        function calcAnnualizedReturn(value, cost, years) {
-            if (!value || !cost || years <= 0) return null;
-            return (Math.pow(value / cost, 1 / years) - 1) * 100;
-        }
-
-        function updateQuery() {
-            const queryType = document.getElementById('queryType').value;
-            const queryLabel = document.getElementById('queryLabel');
-            const queryValue = document.getElementById('queryValue');
-            
-            if (queryType === 'year') {
-                queryLabel.textContent = '西元年份';
-                queryValue.value = 2025;
-                queryValue.min = 2016;
-                queryValue.max = 2080;
-            } else {
-                queryLabel.textContent = '你的年齡';
-                queryValue.value = 35;
-                queryValue.min = 26;
-                queryValue.max = 90;
-            }
-            updateResult();
+        function calcAnnualizedReturn(totalValue, cost, years) {
+            if (!totalValue || !cost || years <= 0) return null;
+            return (Math.pow(totalValue / cost, 1 / years) - 1) * 100;
         }
 
         function updateResult() {
-            const queryType = document.getElementById('queryType').value;
-            const queryValue = parseInt(document.getElementById('queryValue').value);
             const exchangeRate = parseFloat(document.getElementById('exchangeRate').value);
+            const year = birthYear + currentAge;
             
-            let year, age;
-            if (queryType === 'year') {
-                year = queryValue;
-                age = year - birthYear;
-            } else {
-                age = queryValue;
-                year = birthYear + age;
-            }
+            document.getElementById('yearDisplay').textContent = `西元 ${year} 年底`;
             
             const resultDiv = document.getElementById('result');
             
             let results = {};
             let totalValueTWD = 0, totalCostTWD = 0, totalUSD = 0, totalCostUSD = 0;
+            let surrenderOnlyTWD = 0, surrenderOnlyUSD = 0;
             let weightedYears = 0, totalWeight = 0;
             
             for (const [code, policy] of Object.entries(policies)) {
                 const policyYear = getPolicyYear(policy, year);
                 const yearsHeld = getYearsHeld(policy, year);
-                const value = policy.values[policyYear] || null;
-                const annualizedReturn = calcAnnualizedReturn(value, policy.cost, yearsHeld);
+                const surrenderValue = policy.values[policyYear] || null;
+                const cumulativeDividend = getCumulativeDividend(policy, policyYear);
+                const totalValue = surrenderValue ? surrenderValue + cumulativeDividend : null;
+                const annualizedReturn = calcAnnualizedReturn(totalValue, policy.cost, yearsHeld);
                 
                 results[code] = {
                     name: policy.name,
                     currency: policy.currency,
                     cost: policy.cost,
                     yearsHeld: yearsHeld,
-                    value: value,
-                    annualizedReturn: annualizedReturn
+                    surrenderValue: surrenderValue,
+                    cumulativeDividend: cumulativeDividend,
+                    totalValue: totalValue,
+                    annualizedReturn: annualizedReturn,
+                    hasDividend: policy.hasDividend
                 };
                 
-                if (value) {
+                if (totalValue) {
                     if (policy.currency === 'TWD') {
-                        totalValueTWD += value;
+                        totalValueTWD += totalValue;
+                        surrenderOnlyTWD += surrenderValue;
                         totalCostTWD += policy.cost;
                         weightedYears += yearsHeld * policy.cost;
                         totalWeight += policy.cost;
                     } else {
-                        totalUSD += value;
+                        totalUSD += totalValue;
+                        surrenderOnlyUSD += surrenderValue;
                         totalCostUSD += policy.cost;
                         weightedYears += yearsHeld * policy.cost * exchangeRate;
                         totalWeight += policy.cost * exchangeRate;
@@ -353,25 +371,20 @@
             }
             
             const totalValueInTWD = totalValueTWD + (totalUSD * exchangeRate);
+            const surrenderOnlyInTWD = surrenderOnlyTWD + (surrenderOnlyUSD * exchangeRate);
             const totalCostInTWD = totalCostTWD + (totalCostUSD * exchangeRate);
             const avgYears = totalWeight > 0 ? weightedYears / totalWeight : 0;
             const totalAnnualized = totalCostInTWD > 0 && avgYears > 0 
                 ? (Math.pow(totalValueInTWD / totalCostInTWD, 1 / avgYears) - 1) * 100 
                 : null;
             
-            let html = `
-                <div class="result-header">
-                    <span class="result-year">${year} 年底</span>
-                    <span class="result-age">${age} 歲</span>
-                </div>
-                <div class="policy-grid">
-            `;
+            let html = `<div class="policy-grid">`;
             
             for (const [code, result] of Object.entries(results)) {
                 const cssClass = result.currency === 'TWD' ? 'twd' : 'usd';
                 const currencySymbol = result.currency === 'TWD' ? 'NT$' : 'US$';
-                const valueDisplay = result.value 
-                    ? `${currencySymbol} ${formatNumber(result.value)}`
+                const valueDisplay = result.totalValue 
+                    ? `${currencySymbol} ${formatNumber(result.totalValue)}`
                     : '尚未生效';
                 
                 let returnClass = 'neutral';
@@ -383,19 +396,26 @@
                     returnDisplay = `年化 ${rate >= 0 ? '+' : ''}${rate.toFixed(2)}%`;
                 }
                 
-                const costDisplay = `成本 ${currencySymbol} ${formatNumber(result.cost)}`;
-                const yearsDisplay = result.yearsHeld > 0 ? `${result.yearsHeld.toFixed(1)} 年` : '';
+                const dividendTag = result.hasDividend && result.cumulativeDividend > 0 
+                    ? `<span class="dividend-tag">含已領 ${currencySymbol}${formatNumber(result.cumulativeDividend)}</span>` 
+                    : '';
                 
                 html += `
                     <div class="policy-card ${cssClass}">
                         <div class="policy-name">${result.name}</div>
-                        <div class="policy-code">保單 ${code}</div>
+                        <div class="policy-code">保單 ${code} ${dividendTag}</div>
                         <div class="policy-value">${valueDisplay}</div>
                         <div class="policy-details">
                             <div class="policy-row">
-                                <span class="policy-cost">${costDisplay}</span>
-                                <span class="policy-years">${yearsDisplay}</span>
+                                <span>成本 ${currencySymbol} ${formatNumber(result.cost)}</span>
+                                <span>${result.yearsHeld > 0 ? result.yearsHeld.toFixed(1) + ' 年' : ''}</span>
                             </div>
+                            ${result.surrenderValue && result.cumulativeDividend > 0 ? `
+                            <div class="policy-row">
+                                <span>解約金 ${currencySymbol} ${formatNumber(result.surrenderValue)}</span>
+                                <span>已領 ${currencySymbol} ${formatNumber(result.cumulativeDividend)}</span>
+                            </div>
+                            ` : ''}
                             <div class="policy-row" style="margin-top:6px;">
                                 <span class="policy-return ${returnClass}">${returnDisplay}</span>
                             </div>
@@ -415,10 +435,11 @@
             html += `
                 </div>
                 <div class="total-section">
-                    <div class="total-label">保險資產總價值（換算台幣）</div>
+                    <div class="total-label">保險資產總價值（解約金 + 已領生存金）</div>
                     <div class="total-value">NT$ ${formatNumber(Math.round(totalValueInTWD))}</div>
+                    <div class="total-surrender">純解約金：NT$ ${formatNumber(Math.round(surrenderOnlyInTWD))}</div>
                     <div class="total-breakdown">
-                        台幣：NT$ ${formatNumber(totalValueTWD)} ｜ 美元：US$ ${formatNumber(totalUSD)}
+                        台幣：NT$ ${formatNumber(Math.round(totalValueTWD))} ｜ 美元：US$ ${formatNumber(Math.round(totalUSD))}
                     </div>
                     <div class="cost-summary">
                         <span>總成本：NT$ ${formatNumber(Math.round(totalCostInTWD))}</span>
