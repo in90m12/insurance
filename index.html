@@ -53,155 +53,44 @@
         }
         .age-btn:hover { background: #5a6fd6; transform: scale(1.05); }
         .age-btn:active { transform: scale(0.95); }
-        .age-display {
-            text-align: center;
-            min-width: 120px;
-        }
-        .age-value {
-            font-size: 2.5em;
-            font-weight: 700;
-            color: #333;
-        }
-        .age-label {
-            font-size: 0.9em;
-            color: #666;
-        }
-        .year-display {
-            text-align: center;
-            font-size: 0.85em;
-            color: #888;
-            margin-bottom: 16px;
-        }
-        .exchange-rate {
-            text-align: center;
-            font-size: 0.8em;
-            color: #666;
-            margin-bottom: 12px;
-        }
-        .exchange-rate input {
-            width: 60px;
-            padding: 4px 8px;
-            font-size: 0.9em;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            text-align: center;
-        }
-        .result-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-            padding-bottom: 12px;
-            border-bottom: 2px solid #f0f0f0;
-        }
-        .result-year { font-size: 1.4em; font-weight: 700; color: #333; }
-        .result-age {
-            background: #667eea;
-            color: white;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-weight: 600;
-        }
-        .policy-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 20px;
-        }
+        .age-display { text-align: center; min-width: 120px; }
+        .age-value { font-size: 2.5em; font-weight: 700; color: #333; }
+        .age-label { font-size: 0.9em; color: #666; }
+        .year-display { text-align: center; font-size: 0.85em; color: #888; margin-bottom: 16px; }
+        .exchange-rate { text-align: center; font-size: 0.8em; color: #666; margin-bottom: 12px; }
+        .exchange-rate input { width: 60px; padding: 4px 8px; font-size: 0.9em; border: 1px solid #ddd; border-radius: 4px; text-align: center; }
+        .policy-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
         @media (max-width: 500px) { .policy-grid { grid-template-columns: 1fr; } }
-        .policy-card {
-            background: #f8f9fa;
-            border-radius: 12px;
-            padding: 16px;
-            border-left: 4px solid;
-        }
+        .policy-card { background: #f8f9fa; border-radius: 12px; padding: 16px; border-left: 4px solid; }
         .policy-card.twd { border-color: #28a745; }
         .policy-card.usd { border-color: #007bff; }
-        .policy-name {
-            font-size: 0.8em;
-            color: #666;
-            margin-bottom: 4px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .policy-code { font-weight: 700; font-size: 1.1em; color: #333; margin-bottom: 8px; }
+        .policy-title { font-weight: 700; font-size: 0.95em; color: #333; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .policy-value { font-size: 1.3em; font-weight: 700; }
         .policy-card.twd .policy-value { color: #28a745; }
         .policy-card.usd .policy-value { color: #007bff; }
-        .policy-details {
-            margin-top: 8px;
-            padding-top: 8px;
-            border-top: 1px dashed #ddd;
-            font-size: 0.75em;
-            color: #666;
-        }
-        .policy-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 3px;
-        }
-        .policy-return {
-            font-size: 0.95em;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 6px;
-        }
+        .policy-details { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ddd; font-size: 0.75em; color: #666; }
+        .policy-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+        .policy-return { font-size: 0.95em; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
         .policy-return.positive { background: #d4edda; color: #155724; }
         .policy-return.negative { background: #f8d7da; color: #721c24; }
         .policy-return.neutral { background: #e9ecef; color: #495057; }
-        .dividend-tag {
-            font-size: 0.7em;
-            background: #fff3cd;
-            color: #856404;
-            padding: 2px 6px;
-            border-radius: 4px;
-            margin-left: 4px;
-        }
-        .total-section {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 12px;
-            padding: 20px;
-            color: white;
-            text-align: center;
-        }
+        .dividend-tag { font-size: 0.7em; background: #fff3cd; color: #856404; padding: 2px 6px; border-radius: 4px; margin-right: 4px; }
+        .bonus-tag { font-size: 0.7em; background: #d1ecf1; color: #0c5460; padding: 2px 6px; border-radius: 4px; }
+        .total-section { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; padding: 20px; color: white; text-align: center; }
         .total-label { font-size: 0.9em; opacity: 0.9; margin-bottom: 4px; }
         .total-value { font-size: 2em; font-weight: 700; }
         .total-surrender { font-size: 1em; opacity: 0.85; margin-top: 6px; }
         .total-breakdown { font-size: 0.85em; opacity: 0.8; margin-top: 8px; }
-        .total-return {
-            display: inline-block;
-            background: rgba(255,255,255,0.25);
-            padding: 10px 24px;
-            border-radius: 24px;
-            margin-top: 16px;
-            font-size: 1.2em;
-            font-weight: 700;
-        }
+        .total-return { display: inline-block; background: rgba(255,255,255,0.25); padding: 10px 24px; border-radius: 24px; margin-top: 16px; font-size: 1.2em; font-weight: 700; }
         .total-return.positive { background: rgba(40, 167, 69, 0.4); }
         .total-return.negative { background: rgba(220, 53, 69, 0.4); }
-        .cost-summary {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 12px;
-            font-size: 0.85em;
-            opacity: 0.9;
-        }
-        .info {
-            background: #fff3cd;
-            border-radius: 8px;
-            padding: 12px 16px;
-            font-size: 0.85em;
-            color: #856404;
-        }
+        .cost-summary { display: flex; justify-content: space-around; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.2); font-size: 0.85em; }
+        .note { font-size: 0.75em; color: #888; margin-top: 8px; text-align: center; }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>📋 保單價值查詢</h1>
-        
+        <h1>💰 保單價值查詢工具</h1>
         <div class="card">
             <div class="age-selector">
                 <button class="age-btn" onclick="changeAge(-1)">−</button>
@@ -212,248 +101,193 @@
                 <button class="age-btn" onclick="changeAge(1)">+</button>
             </div>
             <div class="year-display" id="yearDisplay">西元 2025 年底</div>
-            <div class="exchange-rate">
-                美元匯率：USD 1 = TWD <input type="number" id="exchangeRate" value="30" step="0.1" onchange="updateResult()">
-            </div>
-            
+            <div class="exchange-rate">美元匯率：<input type="number" id="exchangeRate" value="30" step="0.1" onchange="updateResult()"></div>
             <div id="result"></div>
-        </div>
-        
-        <div class="card">
-            <div class="info">
-                📌 <strong>總價值</strong> = 解約金 + 累計已領生存金 ｜ <strong>年化報酬</strong> = (總價值/成本)^(1/年數) - 1
+            <div class="note">
+                * 保單D（美利雙收）的解約金已包含分享金轉增額繳清的價值<br>
+                * 數據來源：保單價值試算表（預估值）<br>
+                * 保險公司試算解約金（2025/3）：A $752,493 / B $622,608 / C $19,076 / D $24,606
             </div>
         </div>
     </div>
-
     <script>
         const policies = {
-            A: {
-                name: '鑫富貴利率變動型增額終身壽險',
-                currency: 'TWD',
-                cost: 674940,
-                startDate: new Date(2018, 5, 21),
-                hasDividend: false,
-                values: {
-                    1: null, 2: null, 3: 631050, 4: 645260, 5: 660030, 6: 674940, 7: 690270, 8: 698810,
-                    9: 707490, 10: 716240, 11: 725200, 12: 734160, 13: 743260, 14: 752500, 15: 761880,
-                    16: 771260, 17: 780920, 18: 790650, 19: 800450, 20: 810390, 21: 820470, 22: 830690,
-                    23: 840980, 24: 851480, 25: 861980, 26: 872760, 27: 883540, 28: 894600, 29: 905660,
-                    30: 916930
+            A: { name: '鑫富貴利率變動型增額終身壽險', currency: 'TWD', cost: 662900, startDate: new Date(2018, 5, 21), hasDividend: false, hasBonus: true,
+                values: { 3: 631050, 4: 645260, 5: 660030, 6: 674940, 7: 690270, 8: 698810, 9: 707490, 10: 716240, 11: 725200, 12: 734160, 13: 743260, 14: 752500, 15: 761880, 16: 771260, 17: 780920, 18: 790650, 19: 800450, 20: 810390, 21: 820470, 22: 830690, 23: 840980, 24: 851480, 25: 861980, 26: 872760, 27: 883540, 28: 894600, 29: 905660, 30: 916930, 31: 928340, 32: 939890, 33: 951580, 34: 963410, 35: 975380, 36: 987560, 37: 999810, 38: 1012270, 39: 1024800, 40: 1037610, 41: 1050560, 42: 1063580, 43: 1076810, 44: 1090180, 45: 1103760, 46: 1117480, 47: 1131410, 48: 1145550, 49: 1159760, 50: 1174180, 51: 1188810, 52: 1203580, 53: 1218630, 54: 1233750, 55: 1249080, 56: 1264690, 57: 1280440, 58: 1296330, 59: 1312500, 60: 1328880, 61: 1345330, 62: 1362130, 63: 1379070, 64: 1396290, 65: 1413580, 66: 1431220, 67: 1449070, 68: 1467130, 69: 1485400, 70: 1503810, 71: 1522570, 72: 1541540, 73: 1560720, 74: 1580180, 75: 1599850, 76: 1619730, 77: 1639890, 78: 1660260, 79: 1680910, 80: 1701840, 81: 1723050, 82: 1744470, 83: 1755250 },
+                dividends: {},
+                bonuses: { 8: 5500, 9: 11000, 10: 16500, 11: 22000, 12: 27500, 13: 33000, 14: 38500, 15: 44000, 16: 49500, 17: 55000, 18: 60500, 19: 66000, 20: 71500, 21: 77000, 22: 82500, 23: 88000, 24: 93500, 25: 99000, 26: 104500, 27: 110000, 28: 115500, 29: 121000, 30: 126500, 31: 132000, 32: 137500, 33: 143000, 34: 148500, 35: 154000, 36: 159500, 37: 165000, 38: 170500, 39: 176000, 40: 181500, 41: 187000, 42: 192500, 43: 198000, 44: 203500, 45: 209000, 46: 214500, 47: 220000, 48: 225500, 49: 231000, 50: 236500, 51: 242000, 52: 247500, 53: 253000, 54: 258500, 55: 264000, 56: 269500, 57: 275000, 58: 280500, 59: 286000, 60: 291500 } },
+            B: { name: '金鑽168還本終身保險', currency: 'TWD', cost: 620000, startDate: new Date(2016, 0, 19), hasDividend: true, hasBonus: false,
+                values: { 6: 606546, 7: 606174, 8: 606174, 9: 606174, 10: 606174, 11: 606174, 12: 606174, 13: 606236, 14: 606174, 15: 606236, 16: 606236, 17: 606174, 18: 606236, 19: 606236, 20: 606174, 21: 606236, 22: 606236, 23: 606236, 24: 606298, 25: 606236, 26: 606298, 27: 606298, 28: 606298, 29: 606360, 30: 606298, 31: 606360, 32: 606360, 33: 606360, 34: 606422, 35: 606360, 36: 606422, 37: 606422, 38: 606422, 39: 606484, 40: 606422, 41: 606484, 42: 606484, 43: 606484, 44: 606546, 45: 606484, 46: 606546, 47: 606546, 48: 606546, 49: 606608, 50: 606546, 51: 606608, 52: 606608, 53: 606608, 54: 606670, 55: 606608, 56: 606670, 57: 606670, 58: 606670, 59: 606732, 60: 606670, 61: 606732, 62: 606732, 63: 606732, 64: 606794, 65: 606732, 66: 606794, 67: 606794, 68: 606794, 69: 606856, 70: 606794, 71: 606856, 72: 606856, 73: 606856, 74: 606918, 75: 606856, 76: 606918, 77: 606918, 78: 606918, 79: 606980, 80: 606918, 81: 606980, 82: 606980, 83: 606980, 84: 620000 },
+                dividends: { 6: 8804, 7: 13950, 8: 13950, 9: 13950, 10: 13950, 11: 13950, 12: 13950, 13: 13950, 14: 13950, 15: 13950, 16: 13950, 17: 13950, 18: 13950, 19: 13950, 20: 13950, 21: 13950, 22: 13950, 23: 13950, 24: 13950, 25: 13950, 26: 13950, 27: 13950, 28: 13950, 29: 13950, 30: 13950, 31: 13950, 32: 13950, 33: 13950, 34: 13950, 35: 13950, 36: 13950, 37: 13950, 38: 13950, 39: 13950, 40: 13950, 41: 13950, 42: 13950, 43: 13950, 44: 13950, 45: 13950, 46: 13950, 47: 13950, 48: 13950, 49: 13950, 50: 13950, 51: 13950, 52: 13950, 53: 13950, 54: 13950, 55: 13950, 56: 13950, 57: 13950, 58: 13950, 59: 13950, 60: 13950, 61: 13950, 62: 13950, 63: 13950, 64: 13950, 65: 13950, 66: 13950, 67: 13950, 68: 13950, 69: 13950, 70: 13950, 71: 13950, 72: 13950, 73: 13950, 74: 13950, 75: 13950, 76: 13950, 77: 13950, 78: 13950, 79: 13950, 80: 13950, 81: 13950, 82: 13950, 83: 13950, 84: 13950 }, 
+                bonuses: {} },
+            C: { name: '美利富貴外幣利變終身壽險', currency: 'USD', cost: 16756, startDate: new Date(2019, 10, 20), hasDividend: false, hasBonus: true,
+                values: { 1: 15558, 2: 16314, 3: 17095, 4: 17863, 5: 18540, 6: 19158, 7: 19674, 8: 20017, 9: 20365, 10: 20722, 11: 21087, 12: 21453, 13: 21827, 14: 22210, 15: 22597, 16: 22992, 17: 23397, 18: 23802, 19: 24219, 20: 24641, 21: 25072, 22: 25511, 23: 25955, 24: 26407, 25: 26868, 26: 27338, 27: 27812, 28: 28299, 29: 28791, 30: 29291, 31: 29800, 32: 30322, 33: 30848, 34: 31383, 35: 31927, 36: 32483, 37: 33044, 38: 33619, 39: 34201, 40: 34793, 41: 35393, 42: 36002, 43: 36624, 44: 37255, 45: 37894, 46: 38542, 47: 39203, 48: 39873, 49: 40552, 50: 41243, 51: 41944, 52: 42653, 53: 43370, 54: 44101, 55: 44841, 56: 45589, 57: 46345, 58: 47111, 59: 47890, 60: 48673, 61: 49464 },
+                dividends: {},
+                bonuses: { 7: 277, 8: 567, 9: 872, 10: 1191, 11: 1525, 12: 1876, 13: 2243, 14: 2626, 15: 3027, 16: 3447, 17: 3887, 18: 4345, 19: 4824, 20: 5324, 21: 5846, 22: 6391, 23: 6960, 24: 7552, 25: 8171, 26: 8815, 27: 9487, 28: 10187, 29: 10917, 30: 11676, 31: 12467, 32: 13291, 33: 14149, 34: 15041, 35: 15969, 36: 16935, 37: 17941, 38: 18984, 39: 20070, 40: 21198, 41: 22372, 42: 23591, 43: 24858, 44: 26173, 45: 27542, 46: 28962, 47: 30436, 48: 31966, 49: 33558, 50: 35207, 51: 36920, 52: 38696, 53: 40542, 54: 42454, 55: 44438, 56: 46495, 57: 48633, 58: 50846, 59: 53140, 60: 55518, 61: 57988 },
+                policyYearOffset: -1 },
+            D: { 
+                name: '美利雙收外幣利變增額還本終身', 
+                currency: 'USD', 
+                cost: 24471, 
+                startDate: new Date(2019, 1, 26), 
+                hasDividend: true, 
+                hasBonus: true,
+                // values 使用彙總表「年度末解約金總金額（預估值）」
+                // 已包含：基本解約金 + 當年分享金 + 累積增額繳清解約金
+                // 顯示「純解約金」時需扣除當年分享金
+                values: { 
+                    1: 8253, 2: 20038, 3: 22140, 4: 24210, 5: 24755, 6: 25264,
+                    7: 26026, 8: 26051, 9: 26076, 10: 26102, 11: 26128, 12: 26154,
+                    13: 26181, 14: 26209, 15: 26236, 16: 26264, 17: 26293, 18: 26323,
+                    19: 26352, 20: 26382, 21: 26413, 22: 26444, 23: 26475, 24: 26508,
+                    25: 26540, 26: 26575, 27: 26609, 28: 26645, 29: 26680, 30: 26715,
+                    31: 26752, 32: 26790, 33: 26827, 34: 26865, 35: 26905, 36: 26944,
+                    37: 26985, 38: 27026, 39: 27067, 40: 27111, 41: 27155, 42: 27200,
+                    43: 27244, 44: 27290, 45: 27337, 46: 27385, 47: 27432, 48: 27482,
+                    49: 27531, 50: 27582, 51: 27633, 52: 27687, 53: 27741, 54: 27795,
+                    55: 27851, 56: 27907, 57: 27964, 58: 28023, 59: 28081, 60: 28142,
+                    61: 28204, 62: 28267, 63: 28330, 64: 28394, 65: 28460, 66: 28527,
+                    67: 28595, 68: 28664, 69: 28735, 70: 28806, 71: 28880, 72: 28953,
+                    73: 29028, 74: 29104, 75: 29182, 76: 29262, 77: 29343, 78: 29424,
+                    79: 29506, 80: 29590, 81: 29675, 82: 29925
                 },
-                dividends: {}
-            },
-            B: {
-                name: '金鑽168還本終身保險',
-                currency: 'TWD',
-                cost: 620000,
-                startDate: new Date(2016, 0, 19),
-                hasDividend: true,
-                values: {
-                    1: null, 2: null, 3: null, 4: null, 5: null, 6: 615350, 7: 620124, 8: 620124,
-                    9: 620124, 10: 620124, 11: 620124, 12: 620124, 13: 620186, 14: 620124, 15: 620186,
-                    16: 620186, 17: 620124, 18: 620186, 19: 620186, 20: 620124
+                // 每年領取的生存金（實際現金給付）
+                dividends: { 
+                    1: 185, 2: 370, 3: 380, 4: 380, 5: 380, 6: 380, 7: 380, 8: 380, 
+                    9: 380, 10: 380, 11: 380, 12: 380, 13: 380, 14: 380, 15: 380, 
+                    16: 380, 17: 380, 18: 380, 19: 380, 20: 380, 21: 380, 22: 380, 
+                    23: 380, 24: 380, 25: 380, 26: 380, 27: 380, 28: 380, 29: 380, 
+                    30: 380, 31: 380, 32: 380, 33: 380, 34: 380, 35: 380, 36: 380, 
+                    37: 380, 38: 380, 39: 380, 40: 380, 41: 380, 42: 380, 43: 380, 
+                    44: 380, 45: 380, 46: 380, 47: 380, 48: 380, 49: 380, 50: 380, 
+                    51: 380, 52: 380, 53: 380, 54: 380, 55: 380, 56: 380, 57: 380, 
+                    58: 380, 59: 380, 60: 380, 61: 380, 62: 380, 63: 380, 64: 380,
+                    65: 380, 66: 380, 67: 380, 68: 380, 69: 380, 70: 380, 71: 380,
+                    72: 380, 73: 380, 74: 380, 75: 380, 76: 380, 77: 380, 78: 380,
+                    79: 380, 80: 380, 81: 380
                 },
-                dividends: { 6: 8804, 7: 13950, 8: 13950, 9: 13950, 10: 13950, 11: 13950, 12: 13950, 13: 13950, 14: 13950, 15: 13950, 16: 13950, 17: 13950, 18: 13950, 19: 13950, 20: 13950 }
-            },
-            C: {
-                name: '美利富貴外幣利變終身壽險',
-                currency: 'USD',
-                cost: 17470,
-                startDate: new Date(2019, 10, 20),
-                hasDividend: false,
-                values: {
-                    1: 15328, 2: 15844, 3: 16372, 4: 16876, 5: 17276, 6: 17604, 7: 18092, 8: 18408,
-                    9: 18728, 10: 19056, 11: 19392, 12: 19728, 13: 20072, 14: 20424, 15: 20780,
-                    16: 21144, 17: 21516, 18: 21888, 19: 22272, 20: 22660
+                // 每年的增值回饋分享金（非累積值，用於計算累積分享金標籤）
+                // 第8年（36歲/2026年）起才開始領分享金
+                bonuses: { 
+                    8: 506, 9: 507, 10: 507, 11: 509, 12: 509, 13: 510, 14: 510, 15: 511,
+                    16: 511, 17: 512, 18: 512, 19: 513, 20: 513, 21: 514, 22: 514, 23: 515,
+                    24: 515, 25: 516, 26: 516, 27: 517, 28: 518, 29: 519, 30: 520, 31: 520,
+                    32: 521, 33: 522, 34: 522, 35: 523, 36: 524, 37: 524, 38: 525, 39: 526,
+                    40: 526, 41: 527, 42: 529, 43: 530, 44: 530, 45: 531, 46: 532, 47: 533,
+                    48: 534, 49: 535, 50: 535, 51: 537, 52: 539, 53: 540, 54: 541, 55: 542,
+                    56: 543, 57: 544, 58: 545, 59: 546, 60: 547, 61: 549, 62: 550, 63: 551,
+                    64: 552, 65: 553, 66: 555, 67: 556, 68: 557, 69: 559, 70: 560, 71: 562,
+                    72: 563, 73: 564, 74: 565, 75: 567, 76: 569, 77: 571, 78: 572, 79: 573,
+                    80: 575, 81: 576, 82: 573, 83: 0
                 },
-                dividends: {}
-            },
-            D: {
-                name: '美利雙收外幣利變增額還本終身',
-                currency: 'USD',
-                cost: 23964,
-                startDate: new Date(2019, 1, 26),
-                hasDividend: true,
-                values: {
-                    1: 8040, 2: 19375, 3: 21016, 4: 22616, 5: 22681, 6: 22700, 7: 22953, 8: 22975,
-                    9: 22997, 10: 23019, 11: 23042, 12: 23065, 13: 23089, 14: 23113, 15: 23138,
-                    16: 23162, 17: 23188, 18: 23214, 19: 23240, 20: 23266
-                },
-                dividends: { 1: 185, 2: 370, 3: 380, 4: 380, 5: 380, 6: 380, 7: 380, 8: 380, 9: 380, 10: 380, 11: 380, 12: 380, 13: 380, 14: 380, 15: 380, 16: 380, 17: 380, 18: 380, 19: 380, 20: 380 }
+                // 特殊標記：values已含分享金，顯示純解約金時需扣除當年分享金
+                bonusIncludedInValues: true
             }
         };
-
         const birthYear = 1990;
         let currentAge = 35;
-
         function changeAge(delta) {
-            currentAge = Math.max(26, Math.min(90, currentAge + delta));
+            currentAge = Math.max(26, Math.min(110, currentAge + delta));
             document.getElementById('ageValue').textContent = currentAge;
             updateResult();
         }
-
         function getPolicyYear(policy, year) {
-            return year - policy.startDate.getFullYear() + 1;
+            const offset = policy.policyYearOffset || 0;
+            return year - policy.startDate.getFullYear() + 1 + offset;
         }
-
         function getYearsHeld(policy, queryYear) {
             const endDate = new Date(queryYear, 11, 31);
-            const diffTime = endDate - policy.startDate;
-            return Math.max(0, diffTime / (1000 * 60 * 60 * 24 * 365.25));
+            return Math.max(0, (endDate - policy.startDate) / (1000 * 60 * 60 * 24 * 365.25));
         }
-
         function getCumulativeDividend(policy, policyYear) {
             let total = 0;
-            for (let y = 1; y <= policyYear; y++) {
-                total += policy.dividends[y] || 0;
-            }
+            for (let y = 1; y <= policyYear; y++) total += policy.dividends[y] || 0;
             return total;
         }
-
-        function formatNumber(num) {
-            return num.toLocaleString('en-US');
+        function getCumulativeBonus(policy, policyYear) { 
+            // 如果 bonuses 是累積值（保單A、C），直接取值
+            // 如果 bonusIncludedInValues（保單D），需要累加每年的分享金
+            if (policy.bonusIncludedInValues) {
+                let total = 0;
+                for (let y = 1; y <= policyYear; y++) total += policy.bonuses[y] || 0;
+                return total;
+            }
+            return policy.bonuses[policyYear] || 0; 
         }
-
+        function formatNumber(num) { return num.toLocaleString('en-US'); }
         function calcAnnualizedReturn(totalValue, cost, years) {
             if (!totalValue || !cost || years <= 0) return null;
             return (Math.pow(totalValue / cost, 1 / years) - 1) * 100;
         }
-
         function updateResult() {
             const exchangeRate = parseFloat(document.getElementById('exchangeRate').value);
             const year = birthYear + currentAge;
-            
-            document.getElementById('yearDisplay').textContent = `西元 ${year} 年底`;
-            
+            document.getElementById('yearDisplay').textContent = '西元 ' + year + ' 年底';
             const resultDiv = document.getElementById('result');
-            
-            let results = {};
-            let totalValueTWD = 0, totalCostTWD = 0, totalUSD = 0, totalCostUSD = 0;
-            let surrenderOnlyTWD = 0, surrenderOnlyUSD = 0;
-            let weightedYears = 0, totalWeight = 0;
-            
+            let results = {}, totalValueTWD = 0, totalCostTWD = 0, totalUSD = 0, totalCostUSD = 0;
+            let surrenderOnlyTWD = 0, surrenderOnlyUSD = 0, weightedYears = 0, totalWeight = 0;
             for (const [code, policy] of Object.entries(policies)) {
                 const policyYear = getPolicyYear(policy, year);
                 const yearsHeld = getYearsHeld(policy, year);
-                const surrenderValue = policy.values[policyYear] || null;
+                const rawSurrenderValue = policy.values[policyYear] !== undefined ? policy.values[policyYear] : null;
                 const cumulativeDividend = getCumulativeDividend(policy, policyYear);
-                const totalValue = surrenderValue ? surrenderValue + cumulativeDividend : null;
+                const cumulativeBonus = getCumulativeBonus(policy, policyYear);
+                
+                // 對於保單D（bonusIncludedInValues），彙總表已含當年生存金和分享金
+                // 純解約金 = 彙總表 - 當年生存金 - 當年分享金
+                const currentYearBonus = policy.bonusIncludedInValues ? (policy.bonuses[policyYear] || 0) : 0;
+                const currentYearDividend = policy.bonusIncludedInValues ? (policy.dividends[policyYear] || 0) : 0;
+                const displaySurrenderValue = rawSurrenderValue !== null 
+                    ? rawSurrenderValue - currentYearBonus - currentYearDividend 
+                    : null;
+                
+                // 已領金額 = 累積生存金 + 累積分享金
+                const totalReceived = cumulativeDividend + cumulativeBonus;
+                
+                // 總價值 = 純解約金 + 累積生存金 + 累積分享金
+                // 這樣年化會隨時間增加
+                const totalValue = displaySurrenderValue !== null 
+                    ? displaySurrenderValue + cumulativeDividend + cumulativeBonus
+                    : null;
+                
                 const annualizedReturn = calcAnnualizedReturn(totalValue, policy.cost, yearsHeld);
-                
-                results[code] = {
-                    name: policy.name,
-                    currency: policy.currency,
-                    cost: policy.cost,
-                    yearsHeld: yearsHeld,
-                    surrenderValue: surrenderValue,
-                    cumulativeDividend: cumulativeDividend,
-                    totalValue: totalValue,
-                    annualizedReturn: annualizedReturn,
-                    hasDividend: policy.hasDividend
+                results[code] = { 
+                    name: policy.name, currency: policy.currency, cost: policy.cost, yearsHeld, 
+                    surrenderValue: displaySurrenderValue,  // 顯示用的純解約金
+                    rawSurrenderValue: rawSurrenderValue,   // 原始值（用於計算）
+                    cumulativeDividend, cumulativeBonus, totalReceived, totalValue, annualizedReturn, 
+                    hasDividend: policy.hasDividend, hasBonus: policy.hasBonus || false,
+                    bonusIncludedInValues: policy.bonusIncludedInValues || false
                 };
-                
-                if (totalValue) {
-                    if (policy.currency === 'TWD') {
-                        totalValueTWD += totalValue;
-                        surrenderOnlyTWD += surrenderValue;
-                        totalCostTWD += policy.cost;
-                        weightedYears += yearsHeld * policy.cost;
-                        totalWeight += policy.cost;
-                    } else {
-                        totalUSD += totalValue;
-                        surrenderOnlyUSD += surrenderValue;
-                        totalCostUSD += policy.cost;
-                        weightedYears += yearsHeld * policy.cost * exchangeRate;
-                        totalWeight += policy.cost * exchangeRate;
-                    }
+                if (totalValue !== null) {
+                    if (policy.currency === 'TWD') { totalValueTWD += totalValue; surrenderOnlyTWD += displaySurrenderValue; totalCostTWD += policy.cost; weightedYears += yearsHeld * policy.cost; totalWeight += policy.cost; }
+                    else { totalUSD += totalValue; surrenderOnlyUSD += displaySurrenderValue; totalCostUSD += policy.cost; weightedYears += yearsHeld * policy.cost * exchangeRate; totalWeight += policy.cost * exchangeRate; }
                 }
             }
-            
             const totalValueInTWD = totalValueTWD + (totalUSD * exchangeRate);
             const surrenderOnlyInTWD = surrenderOnlyTWD + (surrenderOnlyUSD * exchangeRate);
             const totalCostInTWD = totalCostTWD + (totalCostUSD * exchangeRate);
             const avgYears = totalWeight > 0 ? weightedYears / totalWeight : 0;
-            const totalAnnualized = totalCostInTWD > 0 && avgYears > 0 
-                ? (Math.pow(totalValueInTWD / totalCostInTWD, 1 / avgYears) - 1) * 100 
-                : null;
-            
-            let html = `<div class="policy-grid">`;
-            
+            const totalAnnualized = totalCostInTWD > 0 && avgYears > 0 ? (Math.pow(totalValueInTWD / totalCostInTWD, 1 / avgYears) - 1) * 100 : null;
+            let html = '<div class="policy-grid">';
             for (const [code, result] of Object.entries(results)) {
                 const cssClass = result.currency === 'TWD' ? 'twd' : 'usd';
                 const currencySymbol = result.currency === 'TWD' ? 'NT$' : 'US$';
-                const valueDisplay = result.totalValue 
-                    ? `${currencySymbol} ${formatNumber(result.totalValue)}`
-                    : '尚未生效';
-                
-                let returnClass = 'neutral';
-                let returnDisplay = '-';
-                
-                if (result.annualizedReturn !== null) {
-                    const rate = result.annualizedReturn;
-                    returnClass = rate >= 0 ? 'positive' : 'negative';
-                    returnDisplay = `年化 ${rate >= 0 ? '+' : ''}${rate.toFixed(2)}%`;
-                }
-                
-                const dividendTag = result.hasDividend && result.cumulativeDividend > 0 
-                    ? `<span class="dividend-tag">含已領 ${currencySymbol}${formatNumber(result.cumulativeDividend)}</span>` 
-                    : '';
-                
-                html += `
-                    <div class="policy-card ${cssClass}">
-                        <div class="policy-name">${result.name}</div>
-                        <div class="policy-code">保單 ${code} ${dividendTag}</div>
-                        <div class="policy-value">${valueDisplay}</div>
-                        <div class="policy-details">
-                            <div class="policy-row">
-                                <span>成本 ${currencySymbol} ${formatNumber(result.cost)}</span>
-                                <span>${result.yearsHeld > 0 ? result.yearsHeld.toFixed(1) + ' 年' : ''}</span>
-                            </div>
-                            ${result.surrenderValue && result.cumulativeDividend > 0 ? `
-                            <div class="policy-row">
-                                <span>解約金 ${currencySymbol} ${formatNumber(result.surrenderValue)}</span>
-                                <span>已領 ${currencySymbol} ${formatNumber(result.cumulativeDividend)}</span>
-                            </div>
-                            ` : ''}
-                            <div class="policy-row" style="margin-top:6px;">
-                                <span class="policy-return ${returnClass}">${returnDisplay}</span>
-                            </div>
-                        </div>
-                    </div>
-                `;
+                const valueDisplay = result.totalValue !== null ? currencySymbol + ' ' + formatNumber(result.totalValue) : '尚未生效';
+                let returnClass = 'neutral', returnDisplay = '-';
+                if (result.annualizedReturn !== null) { const rate = result.annualizedReturn; returnClass = rate >= 0 ? 'positive' : 'negative'; returnDisplay = '年化 ' + (rate >= 0 ? '+' : '') + rate.toFixed(2) + '%'; }
+                const dividendTag = result.hasDividend && result.cumulativeDividend > 0 ? '<span class="dividend-tag">生存金 ' + currencySymbol + formatNumber(result.cumulativeDividend) + '</span>' : '';
+                const bonusTag = result.hasBonus && result.cumulativeBonus > 0 ? '<span class="bonus-tag">分享金 ' + currencySymbol + formatNumber(result.cumulativeBonus) + '</span>' : '';
+                html += '<div class="policy-card ' + cssClass + '"><div class="policy-title">' + code + ' ' + result.name + '</div><div style="margin-bottom:6px;">' + dividendTag + bonusTag + '</div><div class="policy-value">' + valueDisplay + '</div><div class="policy-details"><div class="policy-row"><span>成本 ' + currencySymbol + ' ' + formatNumber(result.cost) + '</span><span>' + (result.yearsHeld > 0 ? result.yearsHeld.toFixed(1) + ' 年' : '') + '</span></div>' + (result.surrenderValue !== null ? '<div class="policy-row"><span>解約金 ' + currencySymbol + ' ' + formatNumber(result.surrenderValue) + '</span>' + (result.totalReceived > 0 ? '<span>已領 ' + currencySymbol + ' ' + formatNumber(result.totalReceived) + '</span>' : '') + '</div>' : '') + '<div class="policy-row" style="margin-top:6px;"><span class="policy-return ' + returnClass + '">' + returnDisplay + '</span></div></div></div>';
             }
-            
-            let totalReturnClass = 'neutral';
-            let totalAnnualizedDisplay = '-';
-            
-            if (totalAnnualized !== null) {
-                totalReturnClass = totalAnnualized >= 0 ? 'positive' : 'negative';
-                totalAnnualizedDisplay = `${totalAnnualized >= 0 ? '+' : ''}${totalAnnualized.toFixed(2)}%`;
-            }
-            
-            html += `
-                </div>
-                <div class="total-section">
-                    <div class="total-label">保險資產總價值（解約金 + 已領生存金）</div>
-                    <div class="total-value">NT$ ${formatNumber(Math.round(totalValueInTWD))}</div>
-                    <div class="total-surrender">純解約金：NT$ ${formatNumber(Math.round(surrenderOnlyInTWD))}</div>
-                    <div class="total-breakdown">
-                        台幣：NT$ ${formatNumber(Math.round(totalValueTWD))} ｜ 美元：US$ ${formatNumber(Math.round(totalUSD))}
-                    </div>
-                    <div class="cost-summary">
-                        <span>總成本：NT$ ${formatNumber(Math.round(totalCostInTWD))}</span>
-                        <span>淨損益：NT$ ${formatNumber(Math.round(totalValueInTWD - totalCostInTWD))}</span>
-                    </div>
-                    <div class="total-return ${totalReturnClass}">
-                        年化報酬率 ${totalAnnualizedDisplay}
-                    </div>
-                </div>
-            `;
-            
+            let totalReturnClass = 'neutral', totalAnnualizedDisplay = '-';
+            if (totalAnnualized !== null) { totalReturnClass = totalAnnualized >= 0 ? 'positive' : 'negative'; totalAnnualizedDisplay = (totalAnnualized >= 0 ? '+' : '') + totalAnnualized.toFixed(2) + '%'; }
+            const totalReceivedTWD = results.A.totalReceived + results.B.totalReceived;
+            const totalReceivedUSD = results.C.totalReceived + results.D.totalReceived;
+            const totalReceivedInTWD = totalReceivedTWD + totalReceivedUSD * exchangeRate;
+            html += '</div><div class="total-section"><div class="total-label">保險資產總價值（解約金 + 已領生存金 + 分享金）</div><div class="total-value">NT$ ' + formatNumber(Math.round(totalValueInTWD)) + '</div><div class="total-surrender">純解約金：NT$ ' + formatNumber(Math.round(surrenderOnlyInTWD)) + ' ｜ 累積已領：NT$ ' + formatNumber(Math.round(totalReceivedInTWD)) + '</div><div class="total-breakdown">台幣：NT$ ' + formatNumber(Math.round(totalValueTWD)) + ' ｜ 美元：US$ ' + formatNumber(Math.round(totalUSD)) + '</div><div class="cost-summary"><span>總成本：NT$ ' + formatNumber(Math.round(totalCostInTWD)) + '</span><span>淨損益：NT$ ' + formatNumber(Math.round(totalValueInTWD - totalCostInTWD)) + '</span></div><div class="total-return ' + totalReturnClass + '">年化報酬率 ' + totalAnnualizedDisplay + '</div></div>';
             resultDiv.innerHTML = html;
         }
-
         updateResult();
     </script>
 </body>
